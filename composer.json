@@ -1,27 +1,51 @@
 {
     "name": "mohamed-haroun/laravel-paymob-hmac",
-    "description": "Verify Paymob Accept transaction callbacks (HMAC SHA-512) in Laravel. Middleware, verifier class and tests.",
-    "keywords": ["laravel", "paymob", "hmac", "egypt", "payments", "webhook", "accept"],
+    "description": "Verify every Paymob callback signature in Laravel (transaction, card token, subscription, GET response), and drive Paymob Accept: intentions, saved cards (CIT/MIT) and subscriptions.",
+    "keywords": [
+        "laravel",
+        "paymob",
+        "hmac",
+        "webhook",
+        "payments",
+        "saved-cards",
+        "subscriptions",
+        "egypt",
+        "accept"
+    ],
     "license": "MIT",
     "type": "library",
-    "authors": [{"name": "Mohamed Haroun"}],
+    "authors": [
+        {
+            "name": "Mohamed Haroun"
+        }
+    ],
     "require": {
         "php": "^8.2",
-        "illuminate/http": "^11.0|^12.0",
-        "illuminate/support": "^11.0|^12.0"
+        "illuminate/http": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^11.0"
+        "phpunit/phpunit": "^10.5|^11.0",
+        "orchestra/testbench": "^9.0|^10.0|^11.0"
     },
     "autoload": {
-        "psr-4": {"MohamedHaroun\\PaymobHmac\\": "src/"}
+        "psr-4": {
+            "MohamedHaroun\\PaymobHmac\\": "src/"
+        }
     },
     "autoload-dev": {
-        "psr-4": {"MohamedHaroun\\PaymobHmac\\Tests\\": "tests/"}
+        "psr-4": {
+            "MohamedHaroun\\PaymobHmac\\Tests\\": "tests/"
+        }
     },
     "extra": {
         "laravel": {
-            "providers": ["MohamedHaroun\\PaymobHmac\\PaymobHmacServiceProvider"]
+            "providers": [
+                "MohamedHaroun\\PaymobHmac\\PaymobHmacServiceProvider"
+            ],
+            "aliases": {
+                "Paymob": "MohamedHaroun\\PaymobHmac\\Facades\\Paymob"
+            }
         }
     },
     "minimum-stability": "stable"
