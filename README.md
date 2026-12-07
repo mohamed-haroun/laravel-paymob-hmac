@@ -1,5 +1,7 @@
 # laravel-paymob-hmac
 
+Part of [Arabikit](https://mohamed-haroun.github.io/arabikit/), Arabic-first Laravel packages.
+
 Verify every Paymob callback signature in Laravel, and drive Paymob Accept from the same package: intentions, saved cards (CIT and MIT), and subscriptions.
 
 [العربية](#بالعربي) | English
